@@ -107,16 +107,3 @@ Run the tests using:
 ```bash
 python -m pytest tests/ -v
 ```
-
-## Team
-
-Developed by a team of 4 students as part of the Soft Computing course at Cairo University.
-
-## Project Status
-
-**In Progress** — Neural Network architecture and forward propagation have been implemented. Training, fuzzy logic, and hybrid integration are under development.
-
----
-
-**NeuroFuzzy System | Soft Computing Project**  
-Cairo University · 2026
