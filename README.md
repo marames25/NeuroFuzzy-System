@@ -27,35 +27,6 @@ The goal is to combine the learning capabilities of neural networks with the rea
 
 _Features are being implemented progressively._
 
-## Project Architecture
-
-```text
-NeuroFuzzy-System/
-│
-├── data/
-│
-├── neural_network/
-│   ├── __init__.py
-│   ├── architecture.py
-│   ├── forward.py
-│   ├── backward.py
-│   └── training.py
-│
-├── fuzzy_system/
-│
-├── hybrid/
-│
-├── models/
-│
-├── results/
-│
-├── tests/
-│
-├── main.py
-├── requirements.txt
-└── README.md
-```
-
 ## Technologies Used
 
 - Python
@@ -107,3 +78,26 @@ Run the tests using:
 ```bash
 python -m pytest tests/ -v
 ```
+
+## Probelm Overview
+
+**Predictive Maintenance for Industrial Machines** is a hybrid Neuro-Fuzzy system that aims to predict potential machine failures and support smarter maintenance decisions.
+
+The project combines:
+
+- **Neural Networks:** Analyze machine sensor data, such as temperature, speed, torque, and tool wear, to predict the likelihood of failure.
+- **Fuzzy Logic:** Evaluate failure risk and determine maintenance priority based on the network's predictions and machine conditions.
+
+Using the **AI4I 2020 Predictive Maintenance Dataset**, the system aims to detect potential failures early, reduce unexpected downtime, and improve maintenance planning.
+
+**Dataset:** [UCI – AI4I 2020 Predictive Maintenance](https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset)
+
+### Hybrid Approach
+
+The proposed system follows a Neuro-Fuzzy architecture:
+
+1. The Neural Network analyzes machine sensor data and predicts the likelihood of failure.
+2. The Fuzzy Logic system interprets the prediction and relevant operating conditions.
+3. The system produces a failure-risk level and a maintenance priority recommendation.
+
+The final goal is to transform raw sensor readings into actionable maintenance decisions.
