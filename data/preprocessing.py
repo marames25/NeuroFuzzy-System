@@ -37,8 +37,8 @@ class DataPreprocessor:
         X_train = X_train.copy()
         X_test = X_test.copy()
 
-        X_train.loc[:, numerical_columns] = self.scaler.fit_transform(X_train[numerical_columns])
-        X_test.loc[:, numerical_columns] = self.scaler.transform(X_test[numerical_columns])
+        X_train[numerical_columns] = self.scaler.fit_transform(X_train[numerical_columns])
+        X_test[numerical_columns] = self.scaler.transform(X_test[numerical_columns])
 
         return X_train, X_test
 

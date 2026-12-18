@@ -1,0 +1,4 @@
+data
+fuzzy_system
+hybrid
+neural_network
