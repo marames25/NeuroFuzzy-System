@@ -22,10 +22,15 @@ def backward_propagation(network, activations, y):
         network.weights[i] -= network.learning_rate * dW
         network.biases[i] -= network.learning_rate * db
 
-def train(network, x, y):
-    for i in range(network.epochs):
-        activations, out = forward_propagation(network, x)
-        loss = compute_loss(y, out)
-        backward_propagation(network, activations, y)
-        if i % 100 == 0:
-            print(f"Epoch {i}, Loss: {loss}")
+def train(network, X, Y):
+    for epoch in range(network.epochs):
+        total_loss = 0
+        for j in range(len(X)):
+            x = X[j:j+1]
+            y = Y[j:j+1]
+            activations, out = forward_propagation(network, x)
+            loss = compute_loss(y, out)
+            backward_propagation(network, activations, y)
+            total_loss += loss
+        if epoch % 100 == 0:
+            print(f"Epoch {epoch}, Loss: {total_loss / len(X)}")
