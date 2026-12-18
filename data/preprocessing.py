@@ -48,6 +48,14 @@ class DataPreprocessor:
         X = self.encode_categorical_features(X)
 
         X_train, X_test, y_train, y_test = self.split_data(X, y)
+
+        X_test_fuzzy = X_test[["Tool wear [min]"]].copy()
+
+        X_test_fuzzy["Temperature difference"] = (
+                X_test["Process temperature [K]"]
+                - X_test["Air temperature [K]"]
+        )
+
         X_train, X_test = self.normalize_features(X_train, X_test)
 
-        return X_train, X_test, y_train, y_test
+        return X_train, X_test, y_train, y_test, X_test_fuzzy
