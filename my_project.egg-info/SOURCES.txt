@@ -1,0 +1,16 @@
+README.md
+pyproject.toml
+data/__init__.py
+data/preprocessing.py
+fuzzy_system/__init__.py
+hybrid/__init__.py
+my_project.egg-info/PKG-INFO
+my_project.egg-info/SOURCES.txt
+my_project.egg-info/dependency_links.txt
+my_project.egg-info/top_level.txt
+neural_network/__init__.py
+neural_network/architecture.py
+neural_network/backward.py
+neural_network/forward.py
+tests/test_backward.py
+tests/test_forward.py
