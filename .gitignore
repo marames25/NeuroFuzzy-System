@@ -25,3 +25,6 @@ htmlcov/
 # Generated files
 .DS_Store
 Thumbs.db
+
+# Files created by tests
+test_model.json
