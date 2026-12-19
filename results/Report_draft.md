@@ -146,14 +146,10 @@ Treating HIGH as the alarm, the hybrid system compares with the network at its d
 
 ## Appendix A: Initial Design and AI Usage
 
-> This appendix reflects the team's work process. The sketch in A.1 should be replaced with the team's own hand-drawn/photo design made before using AI, and the prompts in A.2 should be replaced with the exact prompts the team actually used.
-
-### A.1 Initial design (before using AI)
-
-![alt text](image-2.png)
+V### A.1 Initial design (before using AI)
 
 **Initial architecture sketch:**
-
+![alt text](image-3.png)
 `	ext
 AI4I 2020 CSV
   -> Preprocessing
@@ -169,7 +165,17 @@ AI4I 2020 CSV
 `
 
 - **Neural network initial plan (layers, inputs, activation, training idea):**  
-  We planned a feed-forward neural network implemented from scratch in Python/NumPy (without ready-made NN libraries). The input is 8 preprocessed features from the AI4I dataset. The planned architecture was 2 hidden layers (32 and 16 neurons) and 1 output neuron. We used sigmoid activation on all layers and a binary failure target (0/1). Training was planned with forward propagation and backpropagation using MSE loss, learning rate 0.01, and 1000 epochs. We also planned to support evaluation (accuracy/precision/recall/F1/confusion counts), prediction, and saving/loading the trained model.
+  Forward Propagation
+  Input x → Hidden Layers → Output Layer → Prediction
+  For each layer:
+  z = Wx + b
+  a = sigmoid(z)
+
+  Backward Propagation
+  1. Calculate the error by comparing the prediction with the actual value.
+  2. Calculate the gradients for the weights and biases.
+  3. Update the weights and biases.
+  4. Repeat the process for several iterations.
 
 - **Fuzzy variables/rules initial plan:**  
    We planned a Mamdani-style fuzzy system with 3 inputs and 1 output:
@@ -188,8 +194,8 @@ AI4I 2020 CSV
 
 ### A.2 Where and how AI was used
 
-| Component                              | What AI was used for                                                                                                                                           | Prompt used                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Component                              | What AI was used for                                                                                                                                           | Prompt used                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Fuzzy membership functions & rules     | Helped define scikit-fuzzy inputs/output, membership functions, and the 27-rule base. We reviewed the rule logic and adjusted it to our design.                | "Using scikit-fuzzy, create a fuzzy system with inputs: failure_probaVbility (0-1), tool_wear (0-253), temperature_difference (7.6-12.1), and output risk (0-1). Use Low/Medium/High trapezoid/triangle membership functions. Then write 27 rules for all combinations where high probability => high risk, medium probability plus high wear or high temperature difference => high risk, all low => low risk, else medium." |
-| NN + fuzzy integration                 | Helped connect NN prediction output to the fuzzy system in a sequential pipeline. We verified the passed values and final output format.                       | "I have a trained NumPy neural network that outputs failure probability and a scikit-fuzzy system with a predict(failure_probability, tool_wear, temperature_difference) method. Write a Python function that runs them sequentially on X_test and returns for each sample: failure_probability, risk_score, and risk_level."                                                                                                |
-| Debugging / evaluation / main pipeline | Helped add evaluation metrics (TP/FP/FN/TN, accuracy, precision, recall, F1), save/load usage, and a main.py entry point; also helped debug run/import issues. | "Add a predict() and evaluate() function for my from-scratch NN that returns probabilities or 0/1 labels and computes TP/FP/FN/TN, accuracy, precision, recall, and F1. Also create a main.py that loads/saves the model, evaluates thresholds, and runs the hybrid system."                                                                                                                                                 |
+| NN + fuzzy integration                 | Helped connect NN prediction output to the fuzzy system in a sequential pipeline. We verified the passed values and final output format.                       | "I have a trained NumPy neural network that outputs failure probability and a scikit-fuzzy system with a predict(failure_probability, tool_wear, temperature_difference) method. Write a Python function that runs them sequentially on X_test and returns for each sample: failure_probability, risk_score, and risk_level."                                                                                                 |
+| Debugging / evaluation / main pipeline | Helped add evaluation metrics (TP/FP/FN/TN, accuracy, precision, recall, F1), save/load usage, and a main.py entry point; also helped debug run/import issues. | "Add a predict() and evaluate() function for my from-scratch NN that returns probabilities or 0/1 labels and computes TP/FP/FN/TN, accuracy, precision, recall, and F1. Also create a main.py that loads/saves the model, evaluates thresholds, and runs the hybrid system."                                                                                                                                                  |
